@@ -1,0 +1,19 @@
+{%extends "base.html"%}
+{%block content%}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Accout</h2>
+        <p class="sub-text"> Start your AI career journey </p>
+        <form action="/signup" method="POST">
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <input type="password" name="password" placeholder="Enter password" required>
+            <p class="sub-text">Enter atleast 6 characters with atleast one Uppercase and special character</p>
+            <button type="submit">Signup</button>  
+        </form>
+        <p class="switch-auth">
+        Already have an account? <a href="/login">Login instead</a>
+
+        </p>
+    </div>
+</div>
+{%endblock%}
