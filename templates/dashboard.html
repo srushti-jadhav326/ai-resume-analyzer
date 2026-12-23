@@ -26,7 +26,8 @@
 
 {% set problem = error or (result and result.get("error")) %}
 {% if problem %}
-<p class="notice error">{{ The analysis failed. Please try again. }}</p>
+<p class="notice error">The analysis failed. Please try again.</p>
+<!-- <p class="notice error">{{ problem }}</p> -->
 {% elif result %}
 {{ show(result) }}
 <p><a class="button" href="/download-report">Download PDF report</a></p>
