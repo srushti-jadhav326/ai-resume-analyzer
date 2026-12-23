@@ -24,7 +24,12 @@
         <div class="card">
             <h3>Skills you have</h3>
             <ul class="chips have">
-                {% for item in result.get("matched_skills", []) %}<li>{{ item }}</li>{% endfor %}
+                {% for item in result.get("matched_skills", []) %}
+                <li>{{ item }}
+                {% set line = result.get("evidence", {}).get(item) %}
+                {% if line %}<small>: "{{ line }}"</small>{% endif %}
+                </li>
+                {% endfor %}
             </ul>
         </div>
         <div class="card">
