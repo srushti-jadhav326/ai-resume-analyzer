@@ -36,7 +36,7 @@ def analyze_resume(resume_text,user_goal,job_description):
     Return only JSON:
     {{
        "matched_skills":[],
-       "evidence":{{"skill name":"exact line from resume"}}
+       "evidence":{{"skill name":"exact line from resume"}},
        "missing_skills":[],
        "match_score":0,
        "roadmap":[],
