@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth">
+    <h2>Create your account</h2>
+    <p class="muted">Start your AI career journey.</p>
+    <form action="/signup" method="POST">
+        {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" minlength="6" required>
+        <p><small>At least 6 characters, with one uppercase letter and one special character.</small></p>
+        <button class="button block" type="submit">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="/login">Log in</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_result.html" import show %}
+{% block content %}
+<h1>Your <span class="gradient">history</span></h1>
+<p class="muted">Select an analysis to see the details.</p>
+{% for r in reports %}
+<details class="card">
+    <summary>
+        <span>{{ r.resume[:70] }}</span>
+        <span>{{ r.result.get("match_score", 0) if r.result else 0 }}% match</span>
+    </summary>
+    {{ show(r.result or {}) }}
+</details>
+{% else %}
+<div class="card">
+    <p>No analyses yet.</p>
+    <a class="button" href="/dashboard">Analyze your first resume</a>
+</div>
+{% endfor %}
+{% endblock %}

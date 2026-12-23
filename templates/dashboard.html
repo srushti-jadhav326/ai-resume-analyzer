@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_result.html" import show %}
+{% block content %}
+<h1>See how well you <span class="gradient">match the job</span></h1>
+<p class="muted">Add your resume and a job description to get your skill gaps, a roadmap and interview questions.</p>
+
+<form method="POST" enctype="multipart/form-data"
+      onsubmit="this.querySelector('button').textContent = 'Analyzing...'">
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <div class="grid">
+        <div class="card">
+            <label for="file">Upload your resume (PDF or DOCX)</label>
+            <input id="file" type="file" name="file" accept=".pdf,.docx">
+            <label for="resume">Or paste it here</label>
+            <textarea id="resume" name="resume" placeholder="Paste your resume text"></textarea>
+        </div>
+        <div class="card">
+            <label for="role">Target role</label>
+            <input id="role" name="role" placeholder="e.g. Backend Engineer Intern" required>
+            <label for="job_desc">Job description</label>
+            <textarea id="job_desc" name="job_desc" placeholder="Paste the job description" required></textarea>
+        </div>
+    </div>
+    <p><button class="button block" type="submit">Analyze Resume</button></p>
+</form>
+
+{% set problem = error or (result and result.get("error")) %}
+{% if problem %}
+<p class="notice error">{{ The analysis failed. Please try again. }}</p>
+{% elif result %}
+{{ show(result) }}
+<p><a class="button" href="/download-report">Download PDF report</a></p>
+{% endif %}
+{% endblock %}

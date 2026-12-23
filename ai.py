@@ -4,12 +4,12 @@ import os
 from dotenv import load_dotenv 
 
 load_dotenv()
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("GROQ_API_KEY")
 
 if not api_key:
-    raise ValueError("OPENAI_API_KEY not found in .env file")
+    raise ValueError("GROQ_API_KEY not found in .env file")
 
-client = OpenAI(api_key=api_key)
+client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
 def analyze_resume(resume_text,user_goal,job_description):
     prompt=f"""
     You are a senior software engineer and a hiring manager.
@@ -19,12 +19,14 @@ def analyze_resume(resume_text,user_goal,job_description):
     Job description:{job_description}
 
     STRICT RULES:
-    - Extract only skills supported by evidence in the resume.
-    - Identify skills required by the job description.
-    - Identify skills matching both the resume and job description.
-    - Identify missing skills required by the job.
-    - add a percentage from 0 to 100 based on the matched skills and
-      job description which tells about the resume match score to the job description and save it to match_score
+    - First, list every skill in the job description, including "good to have" ones.
+    - Put each of those skills in exactly one list: matched_skills or missing_skills.
+    - A skill is matched only if the resume shows evidence of it. Otherwise it is missing.
+    - For "A or B", treat it as one skill. It is matched if the resume has either.
+    - Do not add skills to these lists that the job description does not mention.
+    - add a percentage from 0 to 100 based on the matched skills(the skills present in resume) and skills required in 
+      job description which tells about how much the resume is matched to the job description and save it to match_score.
+    - percentage should be relevant not a random number.
     - Do not assume the candidate knows a skill without evidence.
     - Remove irrelevant tools from matched skills.
     - Generate a roadmap only for missing skills.
@@ -43,7 +45,7 @@ def analyze_resume(resume_text,user_goal,job_description):
 """
     try:
         response=client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="openai/gpt-oss-20b",
             temperature=0.3,
             response_format={"type": "json_object"},
             messages=[

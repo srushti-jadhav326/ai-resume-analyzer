@@ -1,0 +1,53 @@
+{# One analysis result. Used by both the dashboard and the history page. #}
+{% macro show(result) %}
+{% set score = result.get("match_score", 0) | int %}
+<div class="results">
+    <div class="card score-card">
+        <div class="ring {{ 'good' if score >= 75 else 'mid' if score >= 50 else '' }}" style="--score: {{ score }}">
+            <strong>{{ score }}%</strong>
+        </div>
+        <div class="score-text">
+            {% if score >= 75 %}
+            <h2>Strong match</h2>
+            <p class="muted">Your resume aligns well with this job.</p>
+            {% elif score >= 50 %}
+            <h2>Moderate match</h2>
+            <p class="muted">Close the gaps below to improve your chances.</p>
+            {% else %}
+            <h2>Low match</h2>
+            <p class="muted">Follow the roadmap to build up your profile.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Skills you have</h3>
+            <ul class="chips have">
+                {% for item in result.get("matched_skills", []) %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Skills to add</h3>
+            <ul class="chips need">
+                {% for item in result.get("missing_skills", []) %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Your roadmap</h3>
+            <ol class="steps">
+                {% for item in result.get("roadmap", []) %}<li>{{ item }}</li>{% endfor %}
+            </ol>
+        </div>
+        <div class="card">
+            <h3>Interview questions</h3>
+            <ol class="questions">
+                {% for item in result.get("interview_questions", []) %}<li>{{ item }}</li>{% endfor %}
+            </ol>
+        </div>
+    </div>
+</div>
+{% endmacro %}

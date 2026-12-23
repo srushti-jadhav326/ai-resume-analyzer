@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth">
+    <h2>Welcome back</h2>
+    <p class="muted">Log in to check your next application.</p>
+    <form action="/login" method="POST">
+        {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required>
+        <button class="button block" type="submit">Log in</button>
+    </form>
+    <p>New here? <a href="/signup">Create an account</a></p>
+</div>
+{% endblock %}
