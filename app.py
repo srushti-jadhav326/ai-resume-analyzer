@@ -16,7 +16,7 @@ import os
 from dotenv import load_dotenv
 from flask_wtf import CSRFProtect
 
-app=Flask(__name__)
+app=Flask(__name__, static_folder="public/static")
 
 load_dotenv()
 app.secret_key=os.getenv("flask_secret_key") #searches as text and retrievs its value
