@@ -125,9 +125,9 @@ def dashboard():
                     resume_text=resume_text,
                     report=json.dumps(result)
                 )
-                db.add(report)
-                db.commit()  
-                db.close()
+                    db.add(report)
+                    db.commit()  
+                    db.close()
             except Exception as e:
                 result={"error":f"AI error : {str(e)}"}    
         return render_template(
